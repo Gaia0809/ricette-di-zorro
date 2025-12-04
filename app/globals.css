@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* <CHANGE> Recipe App custom color scheme */
+  --background: #f4f1de;
+  --foreground: #3d405b;
+  --primary: #8b9474;
+  --primary-foreground: #ffffff;
+  --secondary: #e07a5f;
+  --secondary-foreground: #ffffff;
+  --accent: #e07a5f;
+  --accent-foreground: #ffffff;
+  --muted: #e8e6e1;
+  --muted-foreground: #8b9474;
+  --destructive: #d32f2f;
+  --destructive-foreground: #ffffff;
+  --border: #e8e6e1;
+  --card: #ffffff;
+  --card-foreground: #3d405b;
+  --ring: #8b9474;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: #1f1f1f;
+  --foreground: #f4f1de;
+  --primary: #8b9474;
+  --primary-foreground: #ffffff;
+  --secondary: #e07a5f;
+  --secondary-foreground: #ffffff;
+  --accent: #e07a5f;
+  --accent-foreground: #ffffff;
+  --muted: #333333;
+  --muted-foreground: #a9a9a9;
+  --destructive: #d32f2f;
+  --destructive-foreground: #ffffff;
+  --border: #333333;
+  --card: #2a2a2a;
+  --card-foreground: #f4f1de;
+  --ring: #8b9474;
+}
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Category color badges */
+.category-verdure {
+  @apply bg-green-100 text-green-900 dark:bg-green-900 dark:text-green-100;
+}
+.category-latticini {
+  @apply bg-blue-100 text-blue-900 dark:bg-blue-900 dark:text-blue-100;
+}
+.category-carni {
+  @apply bg-red-100 text-red-900 dark:bg-red-900 dark:text-red-100;
+}
+.category-pantry {
+  @apply bg-yellow-100 text-yellow-900 dark:bg-yellow-900 dark:text-yellow-100;
+}
+.category-pasta {
+  @apply bg-amber-100 text-amber-900 dark:bg-amber-900 dark:text-amber-100;
+}
